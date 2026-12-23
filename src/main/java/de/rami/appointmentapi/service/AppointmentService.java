@@ -1,9 +1,11 @@
-package de.rami.appointmentapi;
+package de.rami.appointmentapi.service;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+
+import de.rami.appointmentapi.dto.Appointment;
 import org.springframework.stereotype.Service;
 
 /**

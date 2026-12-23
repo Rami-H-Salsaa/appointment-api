@@ -1,7 +1,9 @@
-package de.rami.appointmentapi;
+package de.rami.appointmentapi.controller;
 
 import java.util.List;
 
+import de.rami.appointmentapi.dto.Appointment;
+import de.rami.appointmentapi.service.AppointmentService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;

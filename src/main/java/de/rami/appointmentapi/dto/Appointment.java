@@ -1,4 +1,4 @@
-package de.rami.appointmentapi;
+package de.rami.appointmentapi.dto;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
