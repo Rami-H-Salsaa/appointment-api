@@ -1,55 +1,63 @@
-# Appointment API – your Spring Boot learning project
+# Appointment API
 
-Starter project for day 1 of your 4-week learning plan (Sunday, 20 December 2026).
-Spring Boot 4.2.1, Java 21, Maven Wrapper – you only need a JDK 21+.
-All code is in English.
+A REST API for managing medical appointments, built with Spring Boot as a
+hands-on learning project.
 
-## Your 90 minutes today
+## Tech stack
 
-1. **30 min learn:** First lessons at Spring Academy (link in the learning plan PDF).
-2. **30 min build:** Start the project and call the endpoints (see below).
-   Read `AppointmentController` and `AppointmentService` while you do – that is all there is so far.
-3. **30 min test & commit:** Run the tests, then `git init` and commit everything. Done for today.
+- Java 21
+- Spring Boot 4.2.1 (Spring Web, Spring Data JPA, Bean Validation, Actuator)
+- PostgreSQL 17 (via Docker)
+- Maven (Wrapper included)
+- JUnit 5 / MockMvc for tests
 
-## Run in IntelliJ
+## Current status
 
-1. Unzip the starter package.
-2. In IntelliJ: **File → Open** and select the unzipped `appointment-api` folder.
-3. Wait until Maven has finished loading.
-4. Open the class `AppointmentApiApplication` and click the green ▶ button next to it.
-5. Then open in your browser: `http://localhost:8080/appointments`
+- `GET /appointments` – list all appointments
+- `GET /appointments/{id}` – get one appointment (404 as Problem Detail)
+- `POST /appointments` – create an appointment, with validation
+  (`@NotBlank`, `@NotNull`, `@Positive`); invalid input returns
+  `400 Bad Request`
+- `GET /actuator/health` – health check
+- PostgreSQL runs in Docker and the application connects to it;
+  persisting appointments via JPA entities is the next step
+- 4 MockMvc tests covering the controller
 
-## Run from the terminal
+## Run locally
+
+Start PostgreSQL in Docker:
+
+```bash
+docker run --name appointment-db \
+  -e POSTGRES_DB=appointmentdb \
+  -e POSTGRES_PASSWORD=postgres \
+  -p 5432:5432 -d postgres:17
+```
+
+Then start the application:
 
 ```bash
 ./mvnw spring-boot:run
 # Windows: mvnw.cmd spring-boot:run
 ```
 
-Then in your browser or with curl:
+The API is available at `http://localhost:8080/appointments`.
 
-```bash
-curl http://localhost:8080/appointments
-curl http://localhost:8080/appointments/1
-curl http://localhost:8080/appointments/999   # 404 as Problem Detail
-curl http://localhost:8080/actuator/health
-```
+The database password can be overridden with the `DB_PASSWORD`
+environment variable.
 
 ## Tests
-
-In IntelliJ: right-click `AppointmentControllerTest` → **Run**.
-Or from the terminal:
 
 ```bash
 ./mvnw test
 ```
 
-## What is intentionally missing (comes in the learning plan)
+## Roadmap
 
-- Week 1: POST/PUT/DELETE, DTOs with validation, PostgreSQL + Flyway instead of
-  the in-memory list in `AppointmentService`, OpenAPI
-- Week 2: JPA depth, transactions, paging
-- Week 3: Spring Security + JWT, SonarQube, Skills101 certificate
-- Week 4: Docker, CI/CD, README with diagram, interview preparation
+- JPA entity and repository for appointments
+- DTOs, update and delete endpoints
+- Flyway migrations and OpenAPI documentation
+- Spring Security with JWT
+- Docker Compose and CI/CD
 
-The sample data is made up (John Doe) – no real patient data.
+All sample data is fictional – no real patient data.
