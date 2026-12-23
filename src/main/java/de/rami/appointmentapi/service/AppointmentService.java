@@ -5,7 +5,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+import de.rami.appointmentapi.domain.AppointmentEntity;
 import de.rami.appointmentapi.dto.Appointment;
+import de.rami.appointmentapi.repository.AppointmentRepository;
 import org.springframework.stereotype.Service;
 
 /**
@@ -15,35 +17,42 @@ import org.springframework.stereotype.Service;
 @Service
 public class AppointmentService {
 
-    private final List<Appointment> appointments = new ArrayList<>(
-            List.of(
-            new Appointment(1L, "John Doe", "Dr. Example",
-                    LocalDateTime.now().plusDays(1).withHour(9).withMinute(0), 30),
-            new Appointment(2L, "Jane Doe", "Dr. Example",
-                    LocalDateTime.now().plusDays(1).withHour(10).withMinute(0), 30),
 
-            new Appointment(3L, "Noor Agent", "ass. ",
-                    LocalDateTime.now().plusDays(2).withHour(10).withMinute(0), 30)
-            )
+    private final AppointmentRepository repository;
 
-    );
+    public AppointmentService(AppointmentRepository repository) {
+        this.repository = repository;
+    }
+
 
     public List<Appointment> findAll() {
-        return appointments;
+        return repository.findAll().stream()
+                .map(this::toDto)
+                .toList();
     }
 
     public Optional<Appointment> findById(long id) {
-        return appointments.stream().filter(t -> t.id() == id).findFirst();
+        return repository.findById(id)
+                .map(this::toDto);
     }
 
-    public Appointment save( Appointment appointment) {
-
-        Long  id = appointments.stream().mapToLong(Appointment::id).max().orElse(0L)+1;
-
-        Appointment saved =  new Appointment(id, appointment.patientName(), appointment.doctorName(), appointment.start(), appointment.durationMinutes());
-        appointments.add(saved);
-        return saved;
+    public Appointment save(Appointment appointment) {
+        AppointmentEntity entity = new AppointmentEntity(
+                appointment.patientName(),
+                appointment.doctorName(),
+                appointment.start(),
+                appointment.durationMinutes());
+        AppointmentEntity saved = repository.save(entity);
+        return toDto(saved);
     }
 
+    private Appointment toDto(AppointmentEntity entity) {
+        return new Appointment(
+                entity.getId(),
+                entity.getPatientName(),
+                entity.getDoctorName(),
+                entity.getStart(),
+                entity.getDurationMinutes());
+    }
 
 }
